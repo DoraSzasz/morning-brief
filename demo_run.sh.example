@@ -1,0 +1,32 @@
+#!/usr/bin/env bash
+# Demo wrapper for the Live. Copy to demo_run.sh, fill in, chmod +x demo_run.sh.
+# demo_run.sh is gitignored. Uses a THROWAWAY calendar + DEMO keys. No real data.
+#
+#   ./demo_run.sh              # today's brief, printed
+#   ./demo_run.sh tomorrow     # tomorrow's brief, printed
+#   ./demo_run.sh today email  # render the HTML email to demo_preview.html
+#   ./demo_run.sh today send   # actually email the brief to BRIEF_TO_EMAIL
+set -euo pipefail
+cd "$(dirname "$0")"
+
+# A demo Anthropic key you create just for the Live and revoke right after.
+export ANTHROPIC_API_KEY="your-demo-anthropic-key"
+
+# To SEND email (the "send" mode): a Resend key + the demo inbox.
+export RESEND_API_KEY="re_your_demo_resend_key"
+export BRIEF_TO_EMAIL="yourname.demo@gmail.com"
+export BRIEF_FROM_NAME="Your Morning Brief (demo)"
+
+# The throwaway demo calendar's secret iCal URL.
+export ICAL_URL_DEMO="https://calendar.google.com/calendar/ical/.../basic.ics"
+
+# demo_brief.py forces safe rules (demo_rules.txt); this is belt-and-braces.
+export BRIEF_RULES_FILE="demo_rules.txt"
+
+./.venv/bin/python demo_brief.py "$@"
+
+# ── Resend note ───────────────────────────────────────────────────────────
+# With the free onboarding@resend.dev sender, Resend only delivers to the
+# address that OWNS the Resend account. So RESEND_API_KEY must come from a
+# Resend account registered with the demo inbox (BRIEF_TO_EMAIL). To send
+# anywhere else, verify a domain in Resend and set BRIEF_FROM_EMAIL.

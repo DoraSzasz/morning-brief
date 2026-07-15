@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.morningbrief.evening</string>
+
+  <!-- Run run.sh with "tomorrow" -> tomorrow's brief, the night before.
+       EDIT the two paths below to your actual project location. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/YOU/Projects/morning-brief/run.sh</string>
+    <string>tomorrow</string>
+  </array>
+
+  <!-- 9:00 PM local. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>21</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/YOU/Projects/morning-brief</string>
+  <key>StandardOutPath</key>
+  <string>/Users/YOU/Projects/morning-brief/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOU/Projects/morning-brief/launchd.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

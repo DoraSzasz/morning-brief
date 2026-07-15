@@ -1,0 +1,4 @@
+- Any event titled "Team standup" always goes in the CUT LIST.
+- Any event with "Office Hours" in the title always goes in the CUT LIST.
+- Treat events with "contract", "board", or "1:1" in the title as important. They are strong candidates for THE THREE THAT MATTER.
+- The same event may appear on more than one calendar. List it once, never as a conflict.

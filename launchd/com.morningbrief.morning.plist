@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>com.morningbrief.morning</string>
+
+  <!-- Run run.sh with no argument -> today's brief.
+       EDIT the two paths below to your actual project location. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/bin/bash</string>
+    <string>/Users/YOU/Projects/morning-brief/run.sh</string>
+  </array>
+
+  <!-- 5:00 AM local. If the Mac is asleep, launchd runs it on next wake. -->
+  <key>StartCalendarInterval</key>
+  <dict>
+    <key>Hour</key>
+    <integer>5</integer>
+    <key>Minute</key>
+    <integer>0</integer>
+  </dict>
+
+  <key>WorkingDirectory</key>
+  <string>/Users/YOU/Projects/morning-brief</string>
+  <key>StandardOutPath</key>
+  <string>/Users/YOU/Projects/morning-brief/launchd.out.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/YOU/Projects/morning-brief/launchd.err.log</string>
+
+  <key>RunAtLoad</key>
+  <false/>
+</dict>
+</plist>

@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Wrapper for launchd/cron. Copy to run.sh, fill in your secrets, chmod +x run.sh.
+# run.sh is gitignored — never commit it. This template holds NO real secrets.
+#
+# Usage:
+#   ./run.sh            # today's brief
+#   ./run.sh tomorrow   # tomorrow's brief
+set -euo pipefail
+
+# Run from this script's own directory so relative paths work under launchd/cron.
+cd "$(dirname "$0")"
+
+# ── Secrets ───────────────────────────────────────────────────────────────
+export ANTHROPIC_API_KEY="your-anthropic-key"
+export RESEND_API_KEY="re_your_resend_key"
+export BRIEF_TO_EMAIL="you@example.com"
+# export BRIEF_FROM_NAME="Dora's Morning E-mails Brief"     # optional sender name
+# export BRIEF_FROM_EMAIL="brief@your-verified-domain.com"  # optional sender address
+
+# ── Calendar feeds (secret iCal URLs) ─────────────────────────────────────
+export ICAL_URL_PERSONAL="https://calendar.google.com/calendar/ical/.../basic.ics"
+export ICAL_URL_WORK="https://outlook.office365.com/owa/calendar/.../calendar.ics"
+export ICAL_URL_COACHING="https://calendar.google.com/calendar/ical/.../basic.ics"
+
+# Use the venv's python (has the dependencies). Pass through today/tomorrow.
+./.venv/bin/python morning_brief.py "$@"

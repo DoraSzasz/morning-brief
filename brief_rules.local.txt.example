@@ -1,0 +1,14 @@
+# Personal brief rules — copy to brief_rules.local.txt and edit.
+# brief_rules.local.txt is gitignored so your names and addresses stay private
+# and never show up in the shared code or on a screen you're sharing.
+#
+# Each line is one extra rule appended to the brief's prompt. Examples:
+#
+# - Deduplicate self-invites: the same event on more than one of my calendars
+#   (same title and time, attendees only my own addresses) is ONE event, not a
+#   conflict. Only flag a CONFLICT when two genuinely different events overlap.
+# - Any event mentioning "<a doctor's name>" is <what it really is>. Refer to it
+#   as "<label>" and never put it in the cut list.
+# - Treat my work events (source "Outlook (work)", or attendees at <domain>) as
+#   important. They are strong candidates for THE THREE THAT MATTER.
+# - Any event titled "<recurring meeting you always skip>" always goes in the CUT LIST.

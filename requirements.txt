@@ -1,0 +1,13 @@
+anthropic
+requests
+
+# For the secret iCal URL fetcher (works under Advanced Protection):
+icalendar
+recurring-ical-events
+
+# For the Google Calendar API / OAuth fetcher (optional):
+google-api-python-client
+google-auth-oauthlib
+
+# For Outlook / Microsoft Graph (optional):
+msal

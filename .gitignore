@@ -1,0 +1,27 @@
+# Never commit secrets or OAuth tokens
+credentials.json
+token_*.json
+.env
+run.sh
+demo_run.sh
+brief_rules.local.txt
+
+# Generated briefs
+brief_*.txt
+brief_*.html
+brief_preview.html
+demo_preview.html
+
+# launchd run logs
+launchd.out.log
+launchd.err.log
+
+# Author's private content — keep out of the shared repo
+LIVE-demo-runbook.md
+one-person-one-unicorn-post-1.html
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
